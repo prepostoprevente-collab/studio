@@ -22,7 +22,7 @@ async function appendToSheet(values: z.infer<typeof qualificationFormSchema>) {
     const sheets = google.sheets({ version: "v4", auth });
 
     const spreadsheetId = process.env.GOOGLE_SHEET_ID;
-    const range = "A1";
+    const range = "A1"; // Isso fará com que os dados sejam anexados à primeira tabela encontrada na aba.
 
     const response = await sheets.spreadsheets.values.append({
       spreadsheetId,
